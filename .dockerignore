@@ -1,0 +1,8 @@
+.git
+.gitignore
+data
+config.json
+docs
+shots
+*.log
+node_modules

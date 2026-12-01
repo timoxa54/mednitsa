@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Страница не нашлась — Медница</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .lost {
+        min-height: 78vh;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        gap: 18px;
+        padding: 40px 20px;
+      }
+      .lost h1 {
+        font-size: clamp(2rem, 6vw, 3.4rem);
+      }
+      .lost p {
+        color: var(--muted);
+        max-width: 42ch;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="13" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="20" cy="20" r="6.5" stroke="currentColor" stroke-width="1.2" opacity=".55" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Медница</span>
+          <span class="brand__sub">медные кольца</span>
+        </span>
+      </a>
+    </header>
+    <main class="lost">
+      <p class="eyebrow" style="justify-content: center">404</p>
+      <h1>Эта страница ушла<br />на переплавку</h1>
+      <p>Такого адреса нет. Зато есть кольца — их можно собрать за пару минут.</p>
+      <p><a class="btn btn--primary" href="/">На главную</a></p>
+    </main>
+  </body>
+</html>

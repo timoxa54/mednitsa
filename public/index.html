@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Медница — медные кольца ручной работы</title>
+    <meta
+      name="description"
+      content="Медные кольца ручной работы: 6 моделей, 4 профиля, патина, гравировка и серебряная полоска. Соберите кольцо под свой размер и закажите за пару минут."
+    />
+    <meta name="theme-color" content="#16100b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Медница — медные кольца ручной работы" />
+    <meta
+      property="og:description"
+      content="Кольца из чистой меди: кованые, патинированные, с гравировкой. Собираются под ваш размер."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#builder">Перейти к конструктору</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="top" id="top">
+      <a class="brand" href="#top" aria-label="Медница, на главную">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="13" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="20" cy="20" r="6.5" stroke="currentColor" stroke-width="1.2" opacity=".55" />
+            <path d="M20 4v3M20 33v3M4 20h3M33 20h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Медница</span>
+          <span class="brand__sub">медные кольца</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Разделы">
+        <a href="#catalog">Каталог</a>
+        <a href="#builder">Конструктор</a>
+        <a href="#sizes">Размеры</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <button class="cart-btn" id="cartOpen" type="button" aria-label="Открыть корзину">
+        <span>Корзина</span>
+        <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <p class="demo-banner" id="demoBanner" hidden>
+      Демо-режим: Telegram не подключён, заказы сохраняются только в файл
+      <code>data/orders.jsonl</code>. Настройки — в <code>config.json</code>.
+    </p>
+
+    <main>
+      <!-- ------------------------------------------------------------ hero -->
+      <section class="hero">
+        <div class="hero__text">
+          <p class="eyebrow">Мастерская · Екатеринбург</p>
+          <h1>
+            Медное кольцо,<br />
+            которое живёт<br />
+            <em>на вашей руке</em>
+          </h1>
+          <p class="lead">
+            Гну, паяю и шлифую вручную: медь, латунь, оксидирование. Кольцо собирается под ваш размер —
+            ширину, профиль и гравировку выбираете сами.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#builder">
+              Собрать кольцо
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg>
+            </a>
+            <a class="btn btn--ghost" href="#catalog">Смотреть модели</a>
+          </div>
+          <dl class="hero__facts">
+            <div><dt>3–7 дней</dt><dd>изготовление</dd></div>
+            <div><dt id="heroFromPrice">от 1 400 ₽</dt><dd>цена кольца</dd></div>
+            <div><dt>100%</dt><dd>медь, руками</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__art">
+          <div class="hero__ring" id="heroRing" aria-hidden="true"></div>
+          <p class="hero__caption"><span></span>Классика · 4 мм · полировка</p>
+        </div>
+      </section>
+
+      <!-- --------------------------------------------------------- catalog -->
+      <section class="section" id="catalog">
+        <div class="section__head">
+          <p class="eyebrow"><span>01</span> каталог</p>
+          <h2>Шесть моделей</h2>
+          <p class="section__lead">
+            Это база — дальше кольцо настраивается. Любую модель можно сделать шире, темнее, с
+            вставкой или гравировкой.
+          </p>
+        </div>
+        <div class="catalog" id="catalogGrid"></div>
+      </section>
+
+      <!-- --------------------------------------------------------- builder -->
+      <section class="section section--builder" id="builder">
+        <div class="section__head">
+          <p class="eyebrow"><span>02</span> конструктор</p>
+          <h2>Соберите своё кольцо</h2>
+          <p class="section__lead">
+            Справа от кольца — все варианты с доплатой. Итоговая цена обновляется сразу, а в заказ
+            попадает именно то, что вы видите.
+          </p>
+        </div>
+
+        <div class="builder">
+          <div class="builder__stage">
+            <div class="stage__ring" id="preview"></div>
+            <div class="stage__meta">
+              <p class="stage__name" id="previewName">Классика</p>
+              <p class="stage__specs" id="previewSpecs"></p>
+            </div>
+            <p class="stage__hint">Так кольцо будет выглядеть сверху. Фактура живая — у каждой вещи своя.</p>
+          </div>
+
+          <form class="builder__panel" id="builderForm" novalidate>
+            <fieldset class="field">
+              <legend>Модель</legend>
+              <div class="model-tabs" id="modelTabs" role="radiogroup" aria-label="Модель кольца"></div>
+            </fieldset>
+
+            <div class="field-grid">
+              <fieldset class="field">
+                <legend>Ширина</legend>
+                <div class="chips" id="widthChips" role="radiogroup" aria-label="Ширина"></div>
+              </fieldset>
+              <fieldset class="field">
+                <legend>Профиль</legend>
+                <div class="chips" id="profileChips" role="radiogroup" aria-label="Профиль"></div>
+              </fieldset>
+            </div>
+
+            <fieldset class="field">
+              <legend>Покрытие</legend>
+              <div class="chips" id="finishChips" role="radiogroup" aria-label="Покрытие"></div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>Вставка</legend>
+              <div class="chips chips--wide" id="inlayChips" role="radiogroup" aria-label="Вставка"></div>
+            </fieldset>
+
+            <div class="field-grid field-grid--two">
+              <label class="field field--input">
+                <span class="field__label">Размер</span>
+                <span class="select-wrap">
+                  <select id="sizeSelect" aria-describedby="sizeHelp"></select>
+                  <svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" /></svg>
+                </span>
+                <span class="field__hint" id="sizeHelp">
+                  Российский размер = внутренний диаметр в мм.
+                  <a href="#sizes">Как измерить</a>
+                </span>
+              </label>
+
+              <label class="field field--input">
+                <span class="field__label">Гравировка</span>
+                <input
+                  type="text"
+                  id="engravingInput"
+                  maxlength="18"
+                  placeholder="Например, Аня 2026"
+                  autocomplete="off"
+                  aria-describedby="engravingHelp"
+                />
+                <span class="field__hint" id="engravingHelp">
+                  Внутри обода, до 18 символов. Пусто — без гравировки.
+                </span>
+              </label>
+            </div>
+
+            <div class="price-bar">
+              <div class="qty" role="group" aria-label="Количество">
+                <button type="button" class="qty__btn" id="qtyMinus" aria-label="Убрать одно кольцо">−</button>
+                <output class="qty__value" id="qtyValue">1</output>
+                <button type="button" class="qty__btn" id="qtyPlus" aria-label="Добавить одно кольцо">+</button>
+              </div>
+              <div class="price-bar__sum">
+                <span class="price-bar__label">Итого за <span id="qtyLabel">1 кольцо</span></span>
+                <strong id="builderTotal">1 400 ₽</strong>
+              </div>
+              <button class="btn btn--primary btn--block" type="submit" id="addToCart">
+                В корзину
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg>
+              </button>
+            </div>
+            <p class="price-bar__note">
+              Оплата после подтверждения в Telegram. Перед отправкой пришлю фото готового кольца.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ----------------------------------------------------------- sizes -->
+      <section class="section section--split" id="sizes">
+        <div class="section__head">
+          <p class="eyebrow"><span>03</span> размер</p>
+          <h2>Как снять мерку</h2>
+          <p class="section__lead">
+            Размер — это внутренний диаметр кольца в миллиметрах. Точность до полумиллиметра важнее,
+            чем кажется: медь почти не тянется.
+          </p>
+          <ol class="steps">
+            <li><span>1</span>Возьмите полоску бумаги шириной 1 см и оберните вокруг пальца.</li>
+            <li><span>2</span>Отметьте место, где полоска смыкается, и измерьте длину в мм.</li>
+            <li><span>3</span>Разделите на 3,14 — получится диаметр, он же ваш размер.</li>
+            <li><span>4</span>Сомневаетесь — напишите в комментарии, подскажу по фото рук.</li>
+          </ol>
+        </div>
+        <div class="table-card">
+          <table class="size-table">
+            <caption>Российские размеры и окружность пальца</caption>
+            <thead>
+              <tr><th>Размер</th><th>Диаметр</th><th>Обхват</th></tr>
+            </thead>
+            <tbody id="sizeTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- -------------------------------------------------------- delivery -->
+      <section class="section" id="delivery">
+        <div class="section__head">
+          <p class="eyebrow"><span>04</span> доставка</p>
+          <h2>Как это приедет</h2>
+          <p class="section__lead" id="deliveryLead"></p>
+        </div>
+        <div class="delivery-grid" id="deliveryGrid"></div>
+        <div class="pay-note">
+          <h3>Оплата</h3>
+          <p>
+            Переводом на карту или по СБП после того, как я подтвержу заказ в Telegram. Обычно 50%
+            вперёд, остальное — после фото готового кольца.
+          </p>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------- faq -->
+      <section class="section section--faq" id="faq">
+        <div class="section__head">
+          <p class="eyebrow"><span>05</span> вопросы</p>
+          <h2>Частое</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div>
+          <p class="footer__brand">Медница</p>
+          <p class="footer__about" id="footerAbout"></p>
+        </div>
+        <div class="footer__contacts">
+          <p class="footer__label">Связаться</p>
+          <ul id="footerContacts"></ul>
+        </div>
+        <div class="footer__note">
+          <p>Ручная работа, поэтому возможны небольшие отличия от превью: фактура и патина всегда свои.</p>
+          <p class="footer__year">© <span id="year"></span> Медница</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ------------------------------------------------------------ корзина -->
+    <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Корзина">
+      <header class="drawer__head">
+        <h2>Корзина</h2>
+        <button class="icon-btn" id="cartClose" type="button" aria-label="Закрыть корзину">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+        </button>
+      </header>
+      <div class="drawer__body" id="cartItems"></div>
+      <footer class="drawer__foot">
+        <div class="drawer__sum">
+          <span>Кольца</span>
+          <strong id="cartTotal">0 ₽</strong>
+        </div>
+        <p class="drawer__note">Доставка и упаковка считаются на следующем шаге.</p>
+        <button class="btn btn--primary btn--block" id="toCheckout" type="button">Оформить заказ</button>
+      </footer>
+    </aside>
+    <div class="overlay" id="overlay" hidden></div>
+
+    <!-- ------------------------------------------------------------ заказ -->
+    <dialog class="checkout" id="checkoutDialog">
+      <form method="dialog" class="checkout__form" id="checkoutForm" novalidate>
+        <header class="checkout__head">
+          <div>
+            <p class="eyebrow">Заказ</p>
+            <h2>Куда отправить кольцо</h2>
+          </div>
+          <button class="icon-btn" type="button" id="checkoutClose" aria-label="Закрыть">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+          </button>
+        </header>
+
+        <div class="checkout__body" id="checkoutBody">
+          <div class="checkout__summary" id="checkoutSummary"></div>
+
+          <div class="checkout__grid">
+            <label class="field field--input">
+              <span class="field__label">Как вас зовут <b>*</b></span>
+              <input type="text" name="name" id="fieldName" autocomplete="name" maxlength="80" required />
+            </label>
+            <label class="field field--input">
+              <span class="field__label">Telegram</span>
+              <input
+                type="text"
+                name="telegram"
+                id="fieldTelegram"
+                autocomplete="off"
+                maxlength="64"
+                placeholder="@nickname"
+              />
+            </label>
+            <label class="field field--input">
+              <span class="field__label">Телефон</span>
+              <input
+                type="tel"
+                name="phone"
+                id="fieldPhone"
+                autocomplete="tel"
+                maxlength="32"
+                placeholder="+7 900 000-00-00"
+              />
+            </label>
+            <label class="field field--input">
+              <span class="field__label">Город</span>
+              <input type="text" name="city" id="fieldCity" autocomplete="address-level2" maxlength="80" />
+            </label>
+          </div>
+          <p class="field__hint field__hint--block">Telegram или телефон — обязательно, иначе не смогу ответить.</p>
+
+          <fieldset class="field">
+            <legend>Как передать</legend>
+            <div class="chips chips--stack" id="deliveryChips" role="radiogroup" aria-label="Доставка"></div>
+          </fieldset>
+
+          <label class="checkbox">
+            <input type="checkbox" id="giftBox" name="giftBox" />
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span class="checkbox__text" id="giftLabel">Подарочная коробка и открытка</span>
+          </label>
+
+          <label class="field field--input">
+            <span class="field__label">Комментарий</span>
+            <textarea
+              name="comment"
+              id="fieldComment"
+              rows="3"
+              maxlength="600"
+              placeholder="Размер второго кольца, срок, пожелания к фактуре…"
+            ></textarea>
+          </label>
+
+          <label class="checkbox">
+            <input type="checkbox" id="fieldConsent" name="consent" required />
+            <span class="checkbox__box" aria-hidden="true"></span>
+            <span class="checkbox__text">
+              Согласен на обработку имени и контактов — только для этого заказа
+            </span>
+          </label>
+
+          <input type="text" name="trap" id="fieldTrap" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="checkout__errors" id="checkoutErrors" role="alert" hidden></div>
+        </div>
+
+        <div class="checkout__success" id="checkoutSuccess" hidden>
+          <div class="success__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 17l6 6 12-13" /></svg>
+          </div>
+          <h2>Заказ ушёл мастеру</h2>
+          <p id="successText"></p>
+          <ul class="success__list">
+            <li>Номер заказа: <strong id="successId">—</strong></li>
+            <li>Сумма: <strong id="successTotal">—</strong></li>
+          </ul>
+          <p class="success__next">
+            Я получил заявку и напишу вам в Telegram или по телефону в течение дня — подтвердим детали
+            и способ оплаты.
+          </p>
+          <div class="success__actions">
+            <a class="btn btn--primary" id="successTelegram" href="#" target="_blank" rel="noopener">Написать в Telegram</a>
+            <button class="btn btn--ghost" type="button" id="successClose">Хорошо</button>
+          </div>
+        </div>
+
+        <footer class="checkout__foot" id="checkoutFoot">
+          <div class="checkout__total">
+            <span>К оплате с доставкой</span>
+            <strong id="checkoutTotal">—</strong>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit" id="submitOrder">Отправить заказ</button>
+          <p class="checkout__fine">Нажимая кнопку, вы отправляете заявку мастеру. Оплата — после подтверждения.</p>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="mobile-bar" id="mobileBar" hidden>
+      <div>
+        <span class="mobile-bar__label">В корзине</span>
+        <strong id="mobileTotal">0 ₽</strong>
+      </div>
+      <button class="btn btn--primary" type="button" id="mobileGo">Корзина</button>
+    </div>
+
+    <noscript>
+      <p class="noscript">Для конструктора и заказа нужен JavaScript. Напишите мне в Telegram — соберём кольцо вручную.</p>
+    </noscript>
+
+    <script src="pricing.js"></script>
+    <script src="ring-preview.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

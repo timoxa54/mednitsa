@@ -1,0 +1,18 @@
+{
+  "name": "mednitsa-rings",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Витрина медных колец ручной работы: конструктор кольца и оформление заказа с отправкой в Telegram",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "telegram:test": "node scripts/telegram-test.js",
+    "orders": "node scripts/orders.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
